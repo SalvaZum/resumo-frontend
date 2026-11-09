@@ -1,11 +1,11 @@
-import BtnFilled from "./BtnFilled.jsx"
+import { Link } from 'react-router-dom';
 import BtnOutline from "./BtnOutline.jsx";
-import Icon from "./Icon.jsx"
+import Icon from "./Icon.jsx";
 import Detalle from "./Detalle.jsx";
 
 function Hero(){
     return(
-        <section className="relative overflow-hidden w-full h-dvh bg-[#0C0014] p-5 flex">
+        <section className="relative overflow-hidden w-full h-fit md:h-dvh bg-[#0C0014] p-5 flex">
             {/* { LUCES } */}
             <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-blue-600/30 blur-[120px] pointer-events-none" />
             <div className="absolute -bottom-32 -right-10 w-96 h-96 rounded-full bg-indigo-500/40 blur-[140px] pointer-events-none" />
@@ -17,8 +17,8 @@ function Hero(){
                 <p className="text-slate-300 my-2">Encontra resumenes completos, claros y actualizados de distintas universidades y topicos. Estudia mejor, ahorra tiempo y enfocate en lo que importa</p>
 
                 <div className="flex gap-4 my-10">
-                    <BtnFilled text="Ver resumenes ->" url="#"></BtnFilled>
-                    <BtnOutline text="Pedir resumen" url="#"></BtnOutline>
+                    <Link to="/catalogo" className="shadow-[0px_0px_10px_0px_rgba(59,130,246,0.9)] bg-indigo-500 hover:bg-indigo-400 px-5 py-3 block w-fit rounded-3xl font-semibold text-white">Ver resumenes</Link>
+                    <BtnOutline text="Pedir resumen" url="https://wa.me/5493517545976"></BtnOutline>
                 </div>
                 
                 <div className="flex flex-col md:flex-row gap-7 mt-6">

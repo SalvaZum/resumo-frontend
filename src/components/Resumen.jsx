@@ -14,7 +14,7 @@ function Resumen(prop){
             <div className='mx-3'>
                 <p className="text-xs font-bold text-violet-600 bg-violet-300 w-fit px-2 py-0.5 mb-2 rounded-full">{prop.uni}</p>
                 <p className="font-bold mb-7">{prop.title}</p>
-                <p className='font-bold text-lg flex items-center'><span>${prop.price}</span><span className="text-white text-sm font-thin bg-indigo-700 rounded-full px-3 py-0.5 mt-2 ms-auto">Ver →</span></p>
+                <p className='font-bold text-lg mt-auto flex flex-col md:flex-row md:items-center'><span>${prop.price}</span><span className="text-white text-sm me-auto md:me-0 md:ms-auto font-thin bg-indigo-700 rounded-full px-3 py-0.5 mt-2">Ver →</span></p>
             </div>
         </div>
     )
@@ -60,7 +60,7 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
             {resumenSeleccionado && (
                 <div className='fixed top-0 z-50 inset-0 px-4 h-full w-full bg-indigo-950/50 flex flex-col justify-center items-center backdrop-blur-sm'>
                     <div className='flex flex-col md:flex-row w-full h-full justify-center items-center md:h-full md:my-5'>
-                        <div className='w-full h-full md:w-1/2 p-4 bg-linear-to-tr from-violet-200 to-white md:rounded-s-2xl'>
+                        <div className='w-full h-fit md:h-full md:w-1/2 p-4 bg-linear-to-tr from-violet-200 to-white md:rounded-s-2xl'>
                             <span className='uppercase text-violet-500 text-xs md:text-sm font-semibold'>+ Contenido del resumen</span>
                             <p className='text-black text-xl md:text-3xl font-bold'>Lo que vas a <span className='text-indigo-600'>aprender</span></p>
                             <ul className='mt-8'>

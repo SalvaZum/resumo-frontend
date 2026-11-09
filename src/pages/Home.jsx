@@ -8,58 +8,57 @@ import { useState } from "react"
 
 function Home(){
     const [resumenSeleccionado, setResumenSeleccionado] = useState(null);
-  
-const listaResumenes = [
-    { 
-        id: 1, 
-        title: "Algebra Lineal", 
-        uni: "UTN", 
-        price: 2500, 
-        año: "Primer año", 
-        url: "/materia/algebra.png", 
-        contenido: {
-            "Matrices y Determinantes": ["Operaciones básicas", "Propiedades de determinantes", "Matriz inversa"], 
-            "Sistemas de Ecuaciones Lineales": ["Método de Gauss-Jordan", "Teorema de Rouché-Frobenius", "Sistemas homogéneos"],
-            "Espacios Vectoriales": ["Subespacios", "Independencia lineal", "Base y dimensión"]
-        } 
-    },
-    { 
-        id: 2, 
-        title: "Analisis Matematico II", 
-        uni: "UNC", 
-        price: 3200, 
-        año: "Segundo año", 
-        url: "/materia/algebra.png", 
-        contenido: {
-            "Funciones de Varias Variables": ["Límites y continuidad", "Derivadas parciales", "Vector gradiente"], 
-            "Integrales Múltiples": ["Integrales dobles", "Cambio de variables (Polares)", "Integrales triples"]
-        } 
-    },
-    { 
-        id: 3, 
-        title: "Fisica I", 
-        uni: "UCC", 
-        price: 2800, 
-        año: "Primer año", 
-        url: "/materia/algebra.png", 
-        contenido: {
-            "Cinemática": ["Movimiento rectilíneo uniforme", "Tiro parabólico", "Movimiento circular"], 
-            "Dinámica y Energía": ["Leyes de Newton", "Trabajo y potencia", "Conservación de la energía mecánica"]
-        } 
-    },
-    { 
-        id: 4, 
-        title: "Sistemas Operativos", 
-        uni: "UTN", 
-        price: 3500, 
-        año: "Tercer año", 
-        url: "/materia/algebra.png", 
-        contenido: {
-            "Gestión de Procesos": ["Estados del proceso", "Planificación de CPU", "Hilos y concurrencia"], 
-            "Gestión de Memoria": ["Paginación y segmentación", "Memoria virtual", "Algoritmos de reemplazo"]
-        } 
-    },
-];
+    const listaResumenes = [
+        { 
+            id: 1, 
+            title: "Algebra Lineal", 
+            uni: "UTN", 
+            price: 2500, 
+            año: "Primer año", 
+            url: "/materia/algebra.png", 
+            contenido: {
+                "Matrices y Determinantes": ["Operaciones básicas", "Propiedades de determinantes", "Matriz inversa"], 
+                "Sistemas de Ecuaciones Lineales": ["Método de Gauss-Jordan", "Teorema de Rouché-Frobenius", "Sistemas homogéneos"],
+                "Espacios Vectoriales": ["Subespacios", "Independencia lineal", "Base y dimensión"]
+            } 
+        },
+        { 
+            id: 2, 
+            title: "Analisis Matematico II", 
+            uni: "UNC", 
+            price: 3200, 
+            año: "Segundo año", 
+            url: "/materia/algebra.png", 
+            contenido: {
+                "Funciones de Varias Variables": ["Límites y continuidad", "Derivadas parciales", "Vector gradiente"], 
+                "Integrales Múltiples": ["Integrales dobles", "Cambio de variables (Polares)", "Integrales triples"]
+            } 
+        },
+        { 
+            id: 3, 
+            title: "Fisica I", 
+            uni: "UCC", 
+            price: 2800, 
+            año: "Primer año", 
+            url: "/materia/algebra.png", 
+            contenido: {
+                "Cinemática": ["Movimiento rectilíneo uniforme", "Tiro parabólico", "Movimiento circular"], 
+                "Dinámica y Energía": ["Leyes de Newton", "Trabajo y potencia", "Conservación de la energía mecánica"]
+            } 
+        },
+        { 
+            id: 4, 
+            title: "Sistemas Operativos", 
+            uni: "UTN", 
+            price: 3500, 
+            año: "Tercer año", 
+            url: "/materia/algebra.png", 
+            contenido: {
+                "Gestión de Procesos": ["Estados del proceso", "Planificación de CPU", "Hilos y concurrencia"], 
+                "Gestión de Memoria": ["Paginación y segmentación", "Memoria virtual", "Algoritmos de reemplazo"]
+            } 
+        },
+    ];
 
     return (
         <>
@@ -74,9 +73,9 @@ const listaResumenes = [
 
                 {/* { RESUMENES DESTACADOS } */}
                 <p className='text-indigo-600 font-bold uppercase'>Resumenes destacados</p>
-                <div className='flex items-center'>
-                    <h2 className='font-bold text-4xl'>Lo <span className='text-indigo-600'>mas buscado</span> por estudiantes</h2>
-                    <Link to="/catalogo" className='text-indigo-600 font-bold ms-auto'>Ver todos →</Link>
+                <div className='flex flex-col md:flex-row items-center'>
+                    <h2 className='font-bold text-4xl my-4 md:my-0'>Lo <span className='text-indigo-600'>mas buscado</span> por estudiantes</h2>
+                    <Link to="/catalogo" className='text-indigo-600 font-bold me-auto md:me-0 md:ms-auto'>Ver todos →</Link>
                 </div>
 
                 <ContainerResumen 
@@ -95,7 +94,7 @@ const listaResumenes = [
                         <p className='text-indigo-500 text-sm font-semibold uppercase'>Hacemos resumenes a medida</p>
                         <h2 className='text-white text-3xl font-bold'>¿No encontras el tema que <span className='text-indigo-400'>necesitas ?</span></h2>
                         <p className='text-white my-5'>Nosotros lo hacemos por vos. Envianos el material de tu catedra y te entregamos un resumen claro, completo y listo para estuidar</p>
-                        <BtnFilled text="Solicitar resumen →" url="#"></BtnFilled>
+                        <BtnFilled text="Solicitar resumen →" url="https://wa.me/5493517545976"></BtnFilled>
                     </div>
 
                     <div className='w-full md:w-1/2 mb-5 gap-10 flex flex-col md:flex-row justify-evenly'>
