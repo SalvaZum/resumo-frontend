@@ -66,7 +66,7 @@ function Catalogo(){
         <>
             <main className="bg-linear-to-r from-violet-100 to-white">
                 {/* { BARRA DE BUSQUEDA } */}
-                <div className="flex flex-col bg-[#11001C] py-6 px-8 relative overflow-hidden">
+                <div className="flex flex-col md:flex-row bg-[#11001C] py-6 px-8 relative overflow-hidden">
                     <div className="absolute -top-20 right-0 h-64 w-64 bg-violet-500/70 blur-3xl"></div>
                     <div className="absolute -bottom-20 left-0 h-32 w-32 bg-violet-500/70 blur-3xl"></div>
                     <div className="w-full md:w-1/2 z-10">

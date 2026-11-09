@@ -1,4 +1,4 @@
-function Pagination({ current, totalPages = 10, onPageChange }){
+function Pagination({ current, totalPages, onPageChange }){
     // CONFIGURACION DATOS PAGINATION
     const pages = Array.from({ length: totalPages}, (_, i) => i + 1)
 
