@@ -32,7 +32,8 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
                 body: JSON.stringify({
                     title: resumenSeleccionado.title,
                     price: resumenSeleccionado.price,
-                    id: resumenSeleccionado.id
+                    id: resumenSeleccionado.id,
+                    pdfUrl: resumenSeleccionado.urlPDF
                 })
             })
 
