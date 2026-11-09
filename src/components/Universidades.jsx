@@ -9,11 +9,11 @@ function Facultad(prop){
 
 function ContainerFacultad(){
     const universidades = [
-        {id: 1, text: "Universidad Nacional de Cordoba", url: "src/assets/unc.png"},
-        {id: 2, text: "Universidad Tecnologica Nacional", url: "src/assets/utn.png"},
-        {id: 3, text: "Universidad Siglo 21", url: "src/assets/siglo.png"},
-        {id: 4, text: "Universidad Catolica Nacional", url: "src/assets/ucc.png"},
-        {id: 5, text: "Otro", url: "src/assets/unc.png"},
+        {id: 1, text: "Universidad Nacional de Cordoba", url: "/unc.png"},
+        {id: 2, text: "Universidad Tecnologica Nacional", url: "/utn.png"},
+        {id: 3, text: "Universidad Siglo 21", url: "/siglo.png"},
+        {id: 4, text: "Universidad Catolica Nacional", url: "/ucc.png"},
+        {id: 5, text: "Otro", url: "/unc.png"},
     ]
 
     return (

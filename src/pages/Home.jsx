@@ -10,10 +10,10 @@ function Home(){
     const [resumenSeleccionado, setResumenSeleccionado] = useState(null);
   
     const listaResumenes = [
-        { id: 1, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "/src/assets/template.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
-        { id: 2, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "/src/assets/template.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
-        { id: 3, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "/src/assets/template.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
-        { id: 4, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "/src/assets/template.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
+        { id: 1, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "materia/albegra.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
+        { id: 2, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "materia/albegra.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
+        { id: 3, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "materia/albegra.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
+        { id: 4, title: "Álgebra Linear", uni: "UCC", price: 1500, año:"Primer año", url: "materia/albegra.png", contenido:{"Matrices":["Operaciones", "Propiedades", "Clasificaciones"], "Sistemas de Ecuaciones":["Metodos de resolucion", "Clasficacion", "Rouche-Frobenious"]} },
     ];
 
     return (

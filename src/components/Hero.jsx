@@ -28,7 +28,7 @@ function Hero(){
                 </div>
             </div>
             <div className="w-1/2 hidden md:block">
-                <img className="w-full h-auto" src="/src/assets/hero.png" alt="foto de un resumen" />
+                <img className="w-full h-auto" src="/hero.png" alt="foto de un resumen" />
             </div>
         </section>
     )
