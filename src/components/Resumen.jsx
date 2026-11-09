@@ -23,7 +23,8 @@ function Resumen(prop){
 function Modal({resumenSeleccionado, setResumenSeleccionado}){
     async function handlePay() {
         try{
-            const response = await fetch(import.meta.env.VITE_BACKEND_URL, {
+            const backendUrl = import.meta.env.VITE_BACKEND_URL
+            const response = await fetch(`${backendUrl}/create_preference`, {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json',
