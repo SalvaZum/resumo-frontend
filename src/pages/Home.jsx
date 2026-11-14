@@ -7,6 +7,7 @@ import { Link } from'react-router-dom';
 import { useState, useEffect } from "react";
 import { db } from "../firebase.js";
 import { getDocs, collection, query, limit } from "firebase/firestore";
+import { IconDocumento, IconCorreo, IconEnvio } from '../components/SVG.jsx';
 
 function Home(){
     const [resumenSeleccionado, setResumenSeleccionado] = useState(null);
@@ -36,7 +37,7 @@ function Home(){
             {/* HERO */}
             <Hero></Hero>
             {/* CONTENIDO PRINCIPAK */}
-            <section className='bg-linear-to-tr from-indigo-100 to-white p-10'>
+            <section className='bg-linear-to-tr from-indigo-100 to-white p-3 md:p-10'>
                 {/* { EXPLORAR POR UNIVERSIDAD } */}
                 <p className='text-indigo-600 font-bold uppercase'>Explora por universidad</p>
                 <h2 className='font-bold text-4xl'>Encontra resumenes de <span className='text-indigo-600'>tu facultad</span></h2>
@@ -69,9 +70,9 @@ function Home(){
                     </div>
 
                     <div className='w-full md:w-1/2 mb-5 gap-10 flex flex-col md:flex-row justify-evenly'>
-                        <IconCircle icon="⌯⌲" text="1. Enviar el material" subtext="Apuntes, guias, PDF o fotos."></IconCircle>
-                        <IconCircle icon="🗎" text="2. Lo resumimos por vos" subtext="Claro, ordenado y completo."></IconCircle>
-                        <IconCircle icon="✉︎" text="3. Lo recibis en PDF" subtext="Listo para estudiar y rendir."></IconCircle>
+                        <IconCircle icon={<IconEnvio tam={30} color='#fff' />} text="1. Enviar el material" subtext="Apuntes, guias, PDF o fotos."></IconCircle>
+                        <IconCircle icon={<IconDocumento tam={30} color='#fff'/>} text="2. Lo resumimos por vos" subtext="Claro, ordenado y completo."></IconCircle>
+                        <IconCircle icon={<IconCorreo tam={30} color='#fff' />} text="3. Lo recibis en PDF" subtext="Listo para estudiar y rendir."></IconCircle>
                     </div> 
                 </div>
             </section>

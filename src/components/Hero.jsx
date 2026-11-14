@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import BtnOutline from "./BtnOutline.jsx";
 import Icon from "./Icon.jsx";
 import Detalle from "./Detalle.jsx";
+import { IconCheck, IconDocumento, IconRayo } from './SVG.jsx';
 
 function Hero(){
     return(
@@ -22,9 +23,9 @@ function Hero(){
                 </div>
                 
                 <div className="flex flex-col md:flex-row gap-7 mt-6">
-                    <Icon text="Resumenes" subText="Actualizados" icon="⚡︎"></Icon>
-                    <Icon text="Formato PDF" subText="listo para imprimir" icon="🗎"></Icon>
-                    <Icon text="Material confiable" subText="y de calidad" icon="☑︎"></Icon>
+                    <Icon text="Resumenes" subText="Actualizados" icon={<IconRayo tam={30} color="#fff"/>}></Icon>
+                    <Icon text="Formato PDF" subText="listo para imprimir" icon={<IconDocumento tam={30} color="#fff"/>}></Icon>
+                    <Icon text="Material confiable" subText="y de calidad" icon={<IconCheck tam={30} color="#fff"/>}></Icon>
                 </div>
             </div>
             <div className="w-1/2 hidden md:block">

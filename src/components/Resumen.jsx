@@ -1,5 +1,6 @@
 import Detalle from "./Detalle.jsx"
 import { useState, useEffect } from "react"
+import { IconDocumento, IconCheck, IconRayo } from "./SVG.jsx";
 
 function Resumen(prop){
     return(
@@ -108,15 +109,29 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
                                 <p className='text-xl md:text-3xl font-bold text-white'>{resumenSeleccionado.title}</p>
                             </div>
                             
-                            <div className='grid grid-cols-3 gap-4 mt-5 text-xs md:text-sm'>
+                            <div className='grid grid-cols-3 z-5 gap-4 mt-5 text-xs md:text-sm'>
                                 <div className='bg-slate-600/30 border border-slate-500/70 px-3 py-2 rounded-2xl'>
-                                    <p className='text-violet-200'><span className='block text-indigo-100 text-2xl'>🗎</span> Formato PDF para imprimir</p>
+                                    <p className='text-violet-200'>
+                                        <span className='block text-indigo-100 text-2xl mb-1'>
+                                            <IconDocumento tam={20} ></IconDocumento>
+                                        </span> Formato PDF para imprimir
+                                    </p>
                                 </div>
                                 <div className='bg-slate-600/30 border border-slate-500/70 px-3 py-2 rounded-2xl'>
-                                    <p className='text-violet-200'><span className='block text-indigo-100 text-2xl'>🗎</span> Formato PDF para imprimir</p>
+                                    <p className='text-violet-200'>
+                                        <span className='block text-indigo-100 text-2xl mb-1'>
+                                            <IconRayo tam={20} ></IconRayo>
+                                        </span> 
+                                        Contenido actualizado
+                                    </p>
                                 </div>
                                 <div className='bg-slate-600/30 border border-slate-500/70 px-3 py-2 rounded-2xl'>
-                                    <p className='text-violet-200'><span className='block text-indigo-100 text-2xl'>🗎</span> Formato PDF para imprimir</p>
+                                    <p className='text-violet-200'>
+                                        <span className='block text-indigo-100 text-2xl mb-1'>
+                                            <IconCheck tam={20} ></IconCheck>
+                                        </span> 
+                                        Material confiable
+                                    </p>
                                 </div>
                             </div>
 
