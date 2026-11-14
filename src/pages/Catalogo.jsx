@@ -50,7 +50,7 @@ function Catalogo(){
 
     // PAGINATION
     const [current, setCurrentPage] = useState(1)
-    const RESULTS_PER_PAGE = 6
+    const RESULTS_PER_PAGE = 8
     const totalPages = Math.ceil(resuemenesFiltrados.length / RESULTS_PER_PAGE)
 
     function onPageChange(page){

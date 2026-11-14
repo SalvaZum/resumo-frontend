@@ -4,61 +4,32 @@ import ContainerResumen from "../components/Resumen"
 import BtnFilled from '../components/BtnFilled';
 import IconCircle from '../components/IconCircle'
 import { Link } from'react-router-dom';
-import { useState } from "react"
+import { useState, useEffect } from "react";
+import { db } from "../firebase.js";
+import { getDocs, collection, query, limit } from "firebase/firestore";
 
 function Home(){
     const [resumenSeleccionado, setResumenSeleccionado] = useState(null);
-    const listaResumenes = [
-        { 
-            id: 1, 
-            title: "Algebra Lineal", 
-            uni: "UTN", 
-            price: 2500, 
-            año: "Primer año", 
-            url: "/materia/algebra.png", 
-            contenido: {
-                "Matrices y Determinantes": ["Operaciones básicas", "Propiedades de determinantes", "Matriz inversa"], 
-                "Sistemas de Ecuaciones Lineales": ["Método de Gauss-Jordan", "Teorema de Rouché-Frobenius", "Sistemas homogéneos"],
-                "Espacios Vectoriales": ["Subespacios", "Independencia lineal", "Base y dimensión"]
-            } 
-        },
-        { 
-            id: 2, 
-            title: "Analisis Matematico II", 
-            uni: "UNC", 
-            price: 3200, 
-            año: "Segundo año", 
-            url: "/materia/algebra.png", 
-            contenido: {
-                "Funciones de Varias Variables": ["Límites y continuidad", "Derivadas parciales", "Vector gradiente"], 
-                "Integrales Múltiples": ["Integrales dobles", "Cambio de variables (Polares)", "Integrales triples"]
-            } 
-        },
-        { 
-            id: 3, 
-            title: "Fisica I", 
-            uni: "UCC", 
-            price: 2800, 
-            año: "Primer año", 
-            url: "/materia/algebra.png", 
-            contenido: {
-                "Cinemática": ["Movimiento rectilíneo uniforme", "Tiro parabólico", "Movimiento circular"], 
-                "Dinámica y Energía": ["Leyes de Newton", "Trabajo y potencia", "Conservación de la energía mecánica"]
-            } 
-        },
-        { 
-            id: 4, 
-            title: "Sistemas Operativos", 
-            uni: "UTN", 
-            price: 3500, 
-            año: "Tercer año", 
-            url: "/materia/algebra.png", 
-            contenido: {
-                "Gestión de Procesos": ["Estados del proceso", "Planificación de CPU", "Hilos y concurrencia"], 
-                "Gestión de Memoria": ["Paginación y segmentación", "Memoria virtual", "Algoritmos de reemplazo"]
-            } 
-        },
-    ];
+    const [listaResumenes, setListaResumenes] = useState([]);
+    
+    useEffect(() => {
+        const obtenerResumenes = async () => {
+            try {
+                const q = query(collection(db, "resumenes"), limit(4))
+                const querySnapshot = await getDocs(q);
+                const arrayResumenes = querySnapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+                
+                setListaResumenes(arrayResumenes);
+            } catch (error) {
+                console.error("Error al obtener los resúmenes: ", error);
+            }
+        };
+    
+        obtenerResumenes();
+    }, []);
 
     return (
         <>
