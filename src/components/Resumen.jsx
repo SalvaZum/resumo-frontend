@@ -22,6 +22,10 @@ function Resumen(prop){
 
 function Modal({resumenSeleccionado, setResumenSeleccionado}){
     async function handlePay() {
+        const modalPagando = document.getElementById("pagando");
+        modalPagando.classList.remove("hidden")
+        modalPagando.classList.add("flex")
+
         try{
             const backendUrl = import.meta.env.VITE_BACKEND_URL
             const response = await fetch(`${backendUrl}/create_preference`, {
@@ -42,6 +46,9 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
             if (data.init_point){
                 window.location.href= data.init_point
             }
+            
+            modalPagando.classList.add("hidden")
+            modalPagando.classList.remove("flex")
 
         } catch(err){
             console.log("Error al pagar: ", err)
@@ -119,6 +126,9 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
                                 <button onClick={handlePay} className='mt-3 text-white font-bold py-5 shadow-[0px_0px_15px_0px_rgba(139,92,246,1)] rounded-full bg-linear-to-r from-violet-600 to-violet-500'>Comprar Resumen</button>
                             </div>
                         </div>
+                    </div>
+                    <div id="pagando" className="absolute hidden justify-center items-center w-full h-full z-10 bg-black/50">
+                        <h2 className="text-white font-bold text-3xl">Espera mientras preparamos tu pedido...</h2>
                     </div>
                 </div>
                 )}
