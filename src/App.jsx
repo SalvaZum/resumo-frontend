@@ -1,5 +1,5 @@
 import './App.css';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home.jsx'
 import Catalogo from './pages/Catalogo.jsx'
 import Admin from './pages/Admin.jsx';
@@ -8,7 +8,7 @@ import Navbar from './components/Navbar.jsx';
 function App() {
   return (
     <>
-      <HashRouter>
+      <BrowserRouter>
         {/* BARRA DE NAVEGACION */}
         <Navbar></Navbar>
 
@@ -19,7 +19,7 @@ function App() {
 
           <Route path='/panelAdministrador' element={<Admin />} ></Route>
         </Routes>
-      </HashRouter>
+      </BrowserRouter>
     </>
   )
 }
