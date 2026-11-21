@@ -1,9 +1,8 @@
-import ContainerResumen from "../components/Resumen.jsx"
+import {ContainerResumen} from "../components/Resumen.jsx"
 import Detalle from '../components/Detalle.jsx'
 import { useState, useEffect } from 'react'
 import Pagination from "../components/Pagination.jsx"
-import { db } from "../firebase.js"
-import { getDocs, collection } from "firebase/firestore"
+import { obtenerResumenes } from "../firebase.js"
 
 function Catalogo(){
     // LISTA DE RESUMENES
@@ -11,21 +10,12 @@ function Catalogo(){
     const [listaResumenes, setListaResumenes] = useState([]);
 
     useEffect(() => {
-        const obtenerResumenes = async () => {
-            try {
-                const querySnapshot = await getDocs(collection(db, "resumenes"));
-                const arrayResumenes = querySnapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
-                
-                setListaResumenes(arrayResumenes);
-            } catch (error) {
-                console.error("Error al obtener los resúmenes: ", error);
-            }
+        const cargarDatos = async () => {
+            const datos = await obtenerResumenes();
+            setListaResumenes(datos);
         };
-
-        obtenerResumenes();
+        
+        cargarDatos();
     }, []);
     
     // SISTEMA DE FILTRADO

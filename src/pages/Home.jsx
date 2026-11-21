@@ -1,12 +1,11 @@
 import Hero from '../components/Hero';
 import ContainerFacultad from "../components/Universidades"
-import ContainerResumen from "../components/Resumen"
+import {ContainerResumen} from "../components/Resumen"
 import BtnFilled from '../components/BtnFilled';
 import IconCircle from '../components/IconCircle'
 import { Link } from'react-router-dom';
 import { useState, useEffect } from "react";
-import { db } from "../firebase.js";
-import { getDocs, collection, query, limit } from "firebase/firestore";
+import { obtenerResumenesLimitados, subirDatosIniciales } from "../firebase.js";
 import { IconDocumento, IconCorreo, IconEnvio } from '../components/SVG.jsx';
 
 function Home(){
@@ -14,28 +13,19 @@ function Home(){
     const [listaResumenes, setListaResumenes] = useState([]);
     
     useEffect(() => {
-        const obtenerResumenes = async () => {
-            try {
-                const q = query(collection(db, "resumenes"), limit(4))
-                const querySnapshot = await getDocs(q);
-                const arrayResumenes = querySnapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
-                
-                setListaResumenes(arrayResumenes);
-            } catch (error) {
-                console.error("Error al obtener los resúmenes: ", error);
-            }
+        const cargarDatos = async () => {
+            const datos = await obtenerResumenesLimitados();
+            setListaResumenes(datos);
         };
-    
-        obtenerResumenes();
+
+        cargarDatos();
     }, []);
 
     return (
         <>
             {/* HERO */}
             <Hero></Hero>
+            <button className='cursor-pointer' onClick={()=>{subirDatosIniciales()}}>Subir</button>
             {/* CONTENIDO PRINCIPAK */}
             <section className='bg-linear-to-tr from-indigo-100 to-white p-3 md:p-10'>
                 {/* { EXPLORAR POR UNIVERSIDAD } */}

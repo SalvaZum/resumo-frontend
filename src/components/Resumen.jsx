@@ -2,17 +2,17 @@ import Detalle from "./Detalle.jsx"
 import { useState, useEffect } from "react"
 import { IconDocumento, IconCheck, IconRayo } from "./SVG.jsx";
 
-function Resumen(prop){
+export function Resumen(prop){
     return(
         <div 
             id="resumen" 
-            className="flex flex-col py-3 px-2 border rounded-2xl border-slate-400 hover:border-indigo-800 bg-white hover:bg-indigo-100 hover:-translate-y-2 transition-transform"
+            className="flex flex-col py-3 px-2 h-full border rounded-2xl border-slate-400 hover:border-indigo-800 bg-white hover:bg-indigo-100 hover:-translate-y-2 transition-transform"
             onClick={prop.onClick}
         >
             <div className='bg-slate-100 w-full flex justify-center items-center py-2 mb-3 rounded-2xl'>
                 <img className="h-auto w-1/2" src={prop.url}/>
             </div>    
-            <div className='mx-3'>
+            <div className='mx-3 h-full'>
                 <p className="text-xs font-bold text-violet-600 bg-violet-300 w-fit px-2 py-0.5 mb-2 rounded-full">{prop.uni}</p>
                 <p className="font-bold mb-7">{prop.title}</p>
                 <p className='font-bold text-lg mt-auto flex flex-col md:flex-row md:items-center'><span>${prop.price}</span><span className="text-white text-sm me-auto md:me-0 md:ms-auto font-thin bg-indigo-700 rounded-full px-3 py-0.5 mt-2">Ver →</span></p>
@@ -85,7 +85,7 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
                                                     </div>
                                                     <span className='group-open:text-white text-lg group-open:bg-violet-600 group-open:rotate-180 ms-auto me-4 text-violet-600 flex justify-center items-center w-8 h-8 bg-slate-300 rounded-full'>↓</span>
                                                 </summary>
-                                                <div class="w-full h-fit mt-4 pt-2 border-t border-slate-200 flex flex-col gap-2">
+                                                <div className="w-full h-fit mt-4 pt-2 border-t border-slate-200 flex flex-col gap-2">
                                                     {temas.map((tema, i)=>{
                                                         return (
                                                             <div key={i} className='bg-violet-100 text-violet-600 text-sm md:text-md mx-2 rounded-xl p-3'>✓ {tema}</div>
@@ -151,9 +151,7 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
     )
 }
 
-function ContainerResumen({resumenes, resumenSeleccionado, setResumenSeleccionado}){
-    
-
+export function ContainerResumen({resumenes = [], resumenSeleccionado, setResumenSeleccionado}){
     return (
         <>
             {resumenes.length > 0 ? 
@@ -170,5 +168,3 @@ function ContainerResumen({resumenes, resumenSeleccionado, setResumenSeleccionad
         </>
     )
 }
-
-export default ContainerResumen
