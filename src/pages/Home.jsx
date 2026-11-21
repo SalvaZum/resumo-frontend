@@ -5,7 +5,7 @@ import BtnFilled from '../components/BtnFilled';
 import IconCircle from '../components/IconCircle'
 import { Link } from'react-router-dom';
 import { useState, useEffect } from "react";
-import { obtenerResumenesLimitados, subirDatosIniciales } from "../firebase.js";
+import { obtenerResumenesLimitados } from "../firebase.js";
 import { IconDocumento, IconCorreo, IconEnvio } from '../components/SVG.jsx';
 
 function Home(){
@@ -25,7 +25,6 @@ function Home(){
         <>
             {/* HERO */}
             <Hero></Hero>
-            <button className='cursor-pointer' onClick={()=>{subirDatosIniciales()}}>Subir</button>
             {/* CONTENIDO PRINCIPAK */}
             <section className='bg-linear-to-tr from-indigo-100 to-white p-3 md:p-10'>
                 {/* { EXPLORAR POR UNIVERSIDAD } */}
