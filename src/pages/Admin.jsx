@@ -1,4 +1,4 @@
-import { subirDatosIniciales, obtenerResumenes, eliminarResumen } from "../firebase.js";
+import { subirDatosIniciales, obtenerResumenes, eliminarResumen, onAuthStateChanged, auth, login } from "../firebase.js";
 import { useState, useEffect } from "react";
 
 const CardResumen = ({id, title, uni, handleDelete}) => {
@@ -229,7 +229,22 @@ function FormularioMateria({ subirDatosIniciales }) {
 
 const Admin = ()=>{
     const [visible, setVisible] = useState('form')
-    
+    const [user, setUser] = useState(undefined);
+    const [email, setEmail] = useState("");
+    const [pass, setPass] = useState("");
+
+    useEffect(() => onAuthStateChanged(auth, setUser), []);
+
+    if (user === undefined) return <p>Cargando...</p>;
+    if (!user) return (
+      <form onSubmit={async e => { e.preventDefault(); try { await login(email, pass) } catch { alert("Credenciales inválidas") } }}
+            className="flex flex-col gap-3 max-w-sm mx-auto my-10">
+        <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="p-3 bg-slate-200 rounded-2xl" />
+        <input type="password" value={pass} onChange={e => setPass(e.target.value)} className="p-3 bg-slate-200 rounded-2xl" />
+        <button className="bg-pink-500 text-white p-3 rounded-full">Entrar</button>
+      </form>
+    );
+
     return(
         <>
             <div className="flex m-3 gap-4">

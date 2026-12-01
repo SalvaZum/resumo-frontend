@@ -31,21 +31,15 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
             const backendUrl = import.meta.env.VITE_BACKEND_URL
             const response = await fetch(`${backendUrl}/create_preference`, {
                 method: "POST",
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    title: resumenSeleccionado.title,
-                    price: resumenSeleccionado.price,
-                    id: resumenSeleccionado.id,
-                    pdfUrl: resumenSeleccionado.urlPDF
-                })
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: resumenSeleccionado.id })
             })
 
             const data = await response.json()
             
-            if (data.init_point){
-                window.location.href= data.init_point
+            if (data.init_point?.startsWith("https://www.mercadopago.")) {
+                window.location.href = data.init_point
+                return
             }
             
             modalPagando.classList.add("hidden")
@@ -53,6 +47,9 @@ function Modal({resumenSeleccionado, setResumenSeleccionado}){
 
         } catch(err){
             console.log("Error al pagar: ", err)
+            alert("No pudimos iniciar el pago, intentá de nuevo")
+            modalPagando.classList.add("hidden")
+            modalPagando.classList.remove("flex")
         }
     }
 

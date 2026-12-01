@@ -1,6 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { collection, addDoc, getFirestore, getDocs, query, limit, doc, deleteDoc } from "firebase/firestore";
+import { collection, addDoc, setDoc, getFirestore, getDocs, query, limit, doc, deleteDoc } from "firebase/firestore";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAjPR2qlBqzHfIbZWMN64wEf9XCxI51VRQ",
@@ -16,11 +17,15 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 
+// INICIO DE SESION
+export const auth = getAuth(app);
+export const login = (email, pass) => signInWithEmailAndPassword(auth, email, pass);
+export const logout = () => signOut(auth);
+export { onAuthStateChanged };
+
 export async function subirDatosIniciales(listaResumenes) {
   try {
     await addDoc(collection(db, "resumenes"), listaResumenes);
-    
-    
     console.log("¡Todos los datos se subieron a Firebase con éxito!");
     alert("¡Datos subidos correctamente a Firestore!");
   } catch (error) {
