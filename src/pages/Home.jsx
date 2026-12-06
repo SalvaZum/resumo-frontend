@@ -4,22 +4,13 @@ import {ContainerResumen} from "../components/Resumen"
 import BtnFilled from '../components/BtnFilled';
 import IconCircle from '../components/IconCircle'
 import { Link } from'react-router-dom';
-import { useState, useEffect } from "react";
-import { obtenerResumenesLimitados } from "../firebase.js";
+import { useState } from "react";
 import { IconDocumento, IconCorreo, IconEnvio } from '../components/SVG.jsx';
+import { useObtenerResumenesLimitados } from '../hooks/getResumenes.jsx';
 
 function Home(){
     const [resumenSeleccionado, setResumenSeleccionado] = useState(null);
-    const [listaResumenes, setListaResumenes] = useState([]);
-    
-    useEffect(() => {
-        const cargarDatos = async () => {
-            const datos = await obtenerResumenesLimitados();
-            setListaResumenes(datos);
-        };
-
-        cargarDatos();
-    }, []);
+    const { listaResumenes } = useObtenerResumenesLimitados()
 
     return (
         <>
@@ -27,7 +18,7 @@ function Home(){
             <Hero></Hero>
             {/* CONTENIDO PRINCIPAK */}
             <section className='bg-linear-to-tr from-indigo-100 to-white p-3 md:p-10'>
-                {/* { EXPLORAR POR UNIVERSIDAD } */}
+                {/* { EXPLORAR POR UNIVERSIDAD } */} 
                 <p className='text-indigo-600 font-bold uppercase'>Explora por universidad</p>
                 <h2 className='font-bold text-4xl'>Encontra resumenes de <span className='text-indigo-600'>tu facultad</span></h2>
                 <ContainerFacultad></ContainerFacultad>

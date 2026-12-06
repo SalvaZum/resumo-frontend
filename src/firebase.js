@@ -64,10 +64,8 @@ export const obtenerResumenesLimitados = async () => {
 export const eliminarResumen = async (id)=>{
   try{
     await deleteDoc(doc(db, "resumenes", String(id)));
-    alert("Se elimino correctamente")
     return true
   }catch (err){
-    alert("No se elimino correctamente")
     console.log(err)
     return false
   }

@@ -1,56 +1,21 @@
 import {ContainerResumen} from "../components/Resumen.jsx"
 import Detalle from '../components/Detalle.jsx'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Pagination from "../components/Pagination.jsx"
-import { obtenerResumenes } from "../firebase.js"
+import { useObtenerResumenes } from "../hooks/getResumenes.jsx"
+import { usePagination } from "../hooks/getPagination.jsx"
+import { useSearchFilters } from "../hooks/getSearchFilters.jsx"
 
 function Catalogo(){
     // LISTA DE RESUMENES
     const [resumenSeleccionado, setResumenSeleccionado] = useState(null);
-    const [listaResumenes, setListaResumenes] = useState([]);
-
-    useEffect(() => {
-        const cargarDatos = async () => {
-            const datos = await obtenerResumenes();
-            setListaResumenes(datos);
-        };
-        
-        cargarDatos();
-    }, []);
+    const { listaResumenes } = useObtenerResumenes()
     
     // SISTEMA DE FILTRADO
-    const [busqueda, setBusqueda] = useState("")
-    const [checkbox, setCheckbox] = useState([])
-
-    function handleCheckbox(e){
-        const valor = e.target.value;
-        if (e.target.checked){
-            setCheckbox([...checkbox, valor]);
-        }else{
-            setCheckbox(checkbox.filter(box =>box !== valor))
-        }
-    }
-
-    const resuemenesFiltrados = listaResumenes.filter((item)=>{
-        const buscador = item.title.toLowerCase().includes(busqueda.toLowerCase()) || item.uni.toLowerCase().includes(busqueda.toLowerCase());
-        const checkBox = checkbox.length === 0 || checkbox.some(box => item.uni.toLowerCase() === box.toLowerCase());
-        
-        return buscador && checkBox
-    });
+    const { setBusqueda, handleCheckbox, resuemenesFiltrados } = useSearchFilters({ listaResumenes })
 
     // PAGINATION
-    const [current, setCurrentPage] = useState(1)
-    const RESULTS_PER_PAGE = 8
-    const totalPages = Math.ceil(resuemenesFiltrados.length / RESULTS_PER_PAGE)
-
-    function onPageChange(page){
-        setCurrentPage(page)
-    }
-
-    const pagesResults = resuemenesFiltrados.slice(
-        (current - 1) * RESULTS_PER_PAGE,
-        current * RESULTS_PER_PAGE
-    )
+    const { current, totalPages, onPageChange, pagesResults } = usePagination({ resuemenesFiltrados })
 
     return(
         <>
