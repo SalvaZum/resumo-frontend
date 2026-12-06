@@ -5,6 +5,12 @@ export function usePagination({ resuemenesFiltrados }){
     const RESULTS_PER_PAGE = 8
     const totalPages = Math.ceil(resuemenesFiltrados.length / RESULTS_PER_PAGE)
 
+    useEffect(() => {
+        if (current > totalPages) {
+        setCurrentPage(1);
+        }
+    }, [current, totalPages]);
+
     function onPageChange(page){
         setCurrentPage(page)
     }
