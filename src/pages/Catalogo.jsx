@@ -12,7 +12,7 @@ function Catalogo(){
     const { listaResumenes } = useObtenerResumenes()
     
     // SISTEMA DE FILTRADO
-    const { setBusqueda, handleCheckbox, resuemenesFiltrados } = useSearchFilters({ listaResumenes })
+    const { handleInputBusqueda, handleCheckbox, resuemenesFiltrados } = useSearchFilters({ listaResumenes })
 
     // PAGINATION
     const { current, totalPages, onPageChange, pagesResults } = usePagination({ resuemenesFiltrados })
@@ -30,7 +30,7 @@ function Catalogo(){
                         <p className="text-violet-100">Filtra por universidad o busca directamente lo que necesitas estudiar</p>
                     </div>
                     <div className="w-full md:w-1/2 flex items-center z-10">
-                        <input onChange={(e)=>{setBusqueda(e.target.value)}} placeholder="🔍 Busca por materia, universidad o tema..." type="text" className="w-full p-5 text-slate-950 bg-white rounded-full" />
+                        <input onChange={handleInputBusqueda} placeholder="🔍 Busca por materia, universidad o tema..." type="text" className="w-full p-5 text-slate-950 bg-white rounded-full" />
                     </div>
                 </div>
 

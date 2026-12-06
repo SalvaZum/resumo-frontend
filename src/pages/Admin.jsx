@@ -44,7 +44,7 @@ function FormularioMateria() {
             className="w-full p-3 bg-slate-200 rounded-2xl"
             type="text"
             value={fields.title}
-            onChange={(e) => fields.setTitle(e.target.value)}
+            onChange={fields.handleTitle}
             placeholder="Algebra (Modulos 3 y 4)"
             required
           />
@@ -57,7 +57,7 @@ function FormularioMateria() {
             className="w-full p-3 bg-slate-200 rounded-2xl"
             type="text"
             value={fields.uni}
-            onChange={(e) => fields.setUni(e.target.value)}
+            onChange={fields.handleUni}
             placeholder="Siglo 21"
             required
           />
@@ -70,7 +70,7 @@ function FormularioMateria() {
             className="w-full p-3 bg-slate-200 rounded-2xl"
             type="number"
             value={fields.price}
-            onChange={(e) => fields.setPrice(e.target.value)}
+            onChange={fields.handlePrice}
             placeholder="2500"
             required
           />
@@ -83,7 +83,7 @@ function FormularioMateria() {
             className="w-full p-3 bg-slate-200 rounded-2xl"
             type="text"
             value={fields.año}
-            onChange={(e) => fields.setAño(e.target.value)}
+            onChange={fields.handleAño}
             placeholder="Primer año"
             required
           />
@@ -96,7 +96,7 @@ function FormularioMateria() {
             className="w-full p-3 bg-slate-200 rounded-2xl"
             type="text"
             value={fields.url}
-            onChange={(e) => fields.setUrl(e.target.value)}
+            onChange={fields.handleUrl}
             placeholder="/materia/algebra.png"
           />
         </div>
@@ -108,7 +108,7 @@ function FormularioMateria() {
             className="w-full p-3 bg-slate-200 rounded-2xl"
             type="text"
             value={fields.urlPDF}
-            onChange={(e) => fields.setUrlPDF(e.target.value)}
+            onChange={fields.handleUrlPDF}
             placeholder="https://..."
           />
         </div>
@@ -123,7 +123,7 @@ function FormularioMateria() {
               className="w-full p-3 bg-slate-200 rounded-2xl"
               type="text"
               value={modulos.nombreModulo}
-              onChange={(e) => modulos.setNombreModulo(e.target.value)}
+              onChange={modulos.handleNombreModulo}
               placeholder="Módulo 3"
             />
           </div>
@@ -134,7 +134,7 @@ function FormularioMateria() {
               className="w-full p-3 bg-slate-200 rounded-2xl"
               id="temasTexto"
               value={modulos.temasTexto}
-              onChange={(e) => modulos.setTemasTexto(e.target.value)}
+              onChange={modulos.handleTemasTexto}
               placeholder="Herramientas matriciales: determinantes, Regla de Cramer, Operaciones elementales"
             />
           </div>
@@ -162,13 +162,13 @@ function FormularioMateria() {
 
 const Admin = ()=>{
   const [visible, setVisible] = useState('form')
-  const { user, email, setEmail, pass, setPass, handleLogin } = useAuthAdmin(auth, login)
+  const { user, email, handleEmail, pass, handlePass, handleLogin } = useAuthAdmin(auth, login)
 
   if (user === undefined) return <p>Cargando...</p>;
   if (!user) return (
     <form onSubmit={handleLogin} className="flex flex-col gap-3 max-w-sm mx-auto my-10">
-      <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="p-3 bg-slate-200 rounded-2xl" />
-      <input type="password" value={pass} onChange={e => setPass(e.target.value)} className="p-3 bg-slate-200 rounded-2xl" />
+      <input type="email" value={email} onChange={handleEmail} className="p-3 bg-slate-200 rounded-2xl" />
+      <input type="password" value={pass} onChange={handlePass} className="p-3 bg-slate-200 rounded-2xl" />
       <button className="bg-pink-500 text-white p-3 rounded-full">Entrar</button>
     </form>
   );

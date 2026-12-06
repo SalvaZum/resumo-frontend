@@ -14,6 +14,15 @@ export function useHandleForm(){
     const [temasTexto, setTemasTexto] = useState("");
     const [contenido, setContenido] = useState({});
 
+    const handleTitle = (e)=>{ setTitle(e.target.value) }
+    const handleUni = (e)=>{ setUni(e.target.value) }
+    const handlePrice = (e)=>{ setPrice(e.target.value) }
+    const handleAño = (e)=>{ setAño(e.target.value) }
+    const handleUrl = (e)=>{ setUrl(e.target.value) }
+    const handleUrlPDF = (e)=>{ setUrlPDF(e.target.value) }
+    const handleNombreModulo = (e)=>{ setNombreModulo(e.target.value) }
+    const handleTemasTexto = (e)=>{ setTemasTexto(e.target.value) }
+
     const agregarModulo = (e) => {
       e.preventDefault();
       const clave = nombreModulo.trim();
@@ -60,23 +69,23 @@ export function useHandleForm(){
    return {
     fields: {
       title,
-      setTitle,
+      handleTitle,
       uni,
-      setUni,
+      handleUni,
       price,
-      setPrice,
+      handlePrice,
       año,
-      setAño,
+      handleAño,
       url,
-      setUrl,
+      handleUrl,
       urlPDF,
-      setUrlPDF,
+      handleUrlPDF,
     },
     modulos: {
       nombreModulo,
-      setNombreModulo,
+      handleNombreModulo,
       temasTexto,
-      setTemasTexto,
+      handleTemasTexto,
       contenido,
       agregarModulo,
       eliminarModulo,

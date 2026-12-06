@@ -4,6 +4,11 @@ export function useSearchFilters({ listaResumenes }){
     const [busqueda, setBusqueda] = useState("")
     const [checkbox, setCheckbox] = useState([])
 
+    // handle input:text name
+    const handleInputBusqueda = (e)=>{
+        setBusqueda(e.target.value)
+    }
+    // handle check boxes
     function handleCheckbox(e){
         const valor = e.target.value;
         if (e.target.checked){
@@ -20,5 +25,5 @@ export function useSearchFilters({ listaResumenes }){
         return buscador && checkBox
     });
 
-    return { setBusqueda, handleCheckbox, resuemenesFiltrados }
-}
+    return { handleInputBusqueda, handleCheckbox, resuemenesFiltrados }
+} 

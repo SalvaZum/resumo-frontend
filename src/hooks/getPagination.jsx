@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 export function usePagination({ resuemenesFiltrados }){
     const [current, setCurrentPage] = useState(1)

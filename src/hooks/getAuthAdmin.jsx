@@ -8,6 +8,13 @@ export function useAuthAdmin(auth, loginFn){
 
   useEffect(() => onAuthStateChanged(auth, setUser), []);
 
+  const handlePass = (e)=>{
+    setPass(e.target.value)
+  }
+  const handleEmail = (e)=>{
+    setEmail(e.target.value)
+  }
+
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
@@ -19,5 +26,5 @@ export function useAuthAdmin(auth, loginFn){
     }
   };
       
-    return { user, email, setEmail, pass, setPass, handleLogin };
-}
+    return { user, email, handleEmail, pass, handlePass, handleLogin };
+} 
