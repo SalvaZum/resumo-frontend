@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 export function useSearchFilters({ listaResumenes }){
     const [busqueda, setBusqueda] = useState("")
@@ -18,12 +18,14 @@ export function useSearchFilters({ listaResumenes }){
         }
     }
 
-    const resuemenesFiltrados = listaResumenes.filter((item)=>{
-        const buscador = item.title.toLowerCase().includes(busqueda.toLowerCase()) || item.uni.toLowerCase().includes(busqueda.toLowerCase());
-        const checkBox = checkbox.length === 0 || checkbox.some(box => item.uni.toLowerCase() === box.toLowerCase());
+    const resuemenesFiltrados = useMemo(()=>{
+        return listaResumenes.filter((item)=>{
+            const buscador = item.title.toLowerCase().includes(busqueda.toLowerCase()) || item.uni.toLowerCase().includes(busqueda.toLowerCase());
+            const checkBox = checkbox.length === 0 || checkbox.some(box => item.uni.toLowerCase() === box.toLowerCase());
 
-        return buscador && checkBox
-    });
+            return buscador && checkBox
+        });
+    }, [busqueda, checkbox, listaResumenes ])
 
     return { handleInputBusqueda, handleCheckbox, resuemenesFiltrados }
 } 

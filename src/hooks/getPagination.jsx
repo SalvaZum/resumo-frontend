@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 
 export function usePagination({ resuemenesFiltrados }){
     const [current, setCurrentPage] = useState(1)
@@ -7,7 +7,7 @@ export function usePagination({ resuemenesFiltrados }){
 
     useEffect(() => {
         if (current > totalPages) {
-        setCurrentPage(1);
+            setCurrentPage(1);
         }
     }, [current, totalPages]);
 
@@ -15,10 +15,12 @@ export function usePagination({ resuemenesFiltrados }){
         setCurrentPage(page)
     }
 
-    const pagesResults = resuemenesFiltrados.slice(
+    const pagesResults = useMemo(()=>{
+        return resuemenesFiltrados.slice(
         (current - 1) * RESULTS_PER_PAGE,
         current * RESULTS_PER_PAGE
-    )
+        )
+    }, [resuemenesFiltrados, current])
 
     return { current, totalPages, onPageChange, pagesResults }
 }

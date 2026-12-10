@@ -10,7 +10,7 @@ export function useObtenerResumenes(){
             setListaResumenes(datos)
         }
         cargarDatos();
-    }, [listaResumenes])
+    }, [])
 
     // Para eliminar de la lista
     const eliminarDeLaLista = (id) => {
