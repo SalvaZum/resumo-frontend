@@ -1,9 +1,11 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home.jsx'
-import Catalogo from './pages/Catalogo.jsx'
-import Admin from './pages/Admin.jsx';
+import { lazy, Suspense } from 'react'
 import Navbar from './components/Navbar.jsx';
+
+const LazyHome = lazy(() => import('./pages/Home.jsx') )
+const LazyCatalogo = lazy(() => import('./pages/Catalogo.jsx') )
+const LazyAdmin = lazy(() => import('./pages/Admin.jsx') )
 
 function App() {
   return (
@@ -12,13 +14,15 @@ function App() {
         {/* BARRA DE NAVEGACION */}
         <Navbar></Navbar>
 
-        <Routes>
-          <Route path='/' element={<Home />}></Route>
+        <Suspense>
+          <Routes>
+            <Route path='/' element={<LazyHome />}></Route>
 
-          <Route path='/catalogo' element={<Catalogo />}></Route>
+            <Route path='/catalogo' element={<LazyCatalogo />}></Route>
 
-          <Route path='/panelAdministrador' element={<Admin />} ></Route>
-        </Routes>
+            <Route path='/panelAdministrador' element={<LazyAdmin />} ></Route>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </>
   )
